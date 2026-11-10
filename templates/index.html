@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVRange AI | Electric Vehicle Range Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/">
+        <span class="brand-mark">EV</span>
+        <span>EVRANGE<span class="red"> AI</span></span>
+    </a>
+    <div class="top-status"><span class="status-dot"></span> PREDICTION SYSTEM ONLINE</div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="eyebrow">ELECTRIC MOBILITY · MACHINE LEARNING</div>
+        <h1>Know your range.<br><span>Own the journey.</span></h1>
+        <p>Estimate real-world electric vehicle range using vehicle specifications and driving conditions, powered by an ensemble machine learning model.</p>
+        <div class="hero-meta">
+            <span>01 / VEHICLE CONFIGURATION</span>
+            <span>ENSEMBLE REGRESSION MODEL</span>
+        </div>
+    </section>
+
+    <section class="workspace">
+        <form id="predictionForm">
+            <div class="section-heading">
+                <div><span class="section-number">01</span><h2>Vehicle specifications</h2></div>
+                <p>Enter your vehicle's technical details</p>
+            </div>
+
+            <div class="form-grid">
+                <label>Battery capacity <span>kWh</span>
+                    <input type="number" name="battery_capacity_kWh" value="40" min="1" step="0.1" required>
+                </label>
+                <label>Motor power <span>kW</span>
+                    <input type="number" name="motor_power_kW" value="100" min="1" step="0.1" required>
+                </label>
+                <label>Vehicle weight <span>kg</span>
+                    <input type="number" name="vehicle_weight_kg" value="1500" min="1" step="1" required>
+                </label>
+                <label>Drag coefficient <span>Cd</span>
+                    <input type="number" name="drag_coefficient_Cd" value="0.28" min="0" step="0.01" required>
+                </label>
+                <label>Frontal area <span>m²</span>
+                    <input type="number" name="frontal_area_m2" value="2.2" min="0" step="0.01" required>
+                </label>
+                <label>Rolling resistance <span>Cr</span>
+                    <input type="number" name="rolling_resistance_Cr" value="0.01" min="0" step="0.001" required>
+                </label>
+                <label>Motor efficiency <span>%</span>
+                    <input type="number" name="motor_efficiency_pct" value="90" min="1" max="100" step="0.1" required>
+                </label>
+                <label>Certified range <span>km</span>
+                    <input type="number" name="ARAI_certified_range_km" value="350" min="1" step="0.1" required>
+                </label>
+            </div>
+
+            <div class="section-heading second-heading">
+                <div><span class="section-number">02</span><h2>Driving conditions</h2></div>
+                <p>Configure your expected journey</p>
+            </div>
+
+            <div class="form-grid">
+                <label>Average driving speed <span>km/h</span>
+                    <input type="number" name="avg_driving_speed_kmh" value="50" min="1" step="1" required>
+                </label>
+                <label>Ambient temperature <span>°C</span>
+                    <input type="number" name="ambient_temperature_C" value="28" step="0.1" required>
+                </label>
+                <label>Passengers <span>people</span>
+                    <input type="number" name="passengers" value="2" min="1" step="1" required>
+                </label>
+                <label>Battery age <span>years</span>
+                    <input type="number" name="battery_age_years" value="1" min="0" step="0.1" required>
+                </label>
+                <label>Tyre pressure deviation <span>psi</span>
+                    <input type="number" name="tyre_pressure_deviation_psi" value="0" step="0.1" required>
+                </label>
+                <label>AC usage
+                    <select name="ac_usage" required>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </label>
+                <label>Terrain type
+                    <select name="terrain_type" required>
+                        <option value="Plain">Plain</option>
+                        <option value="Hilly">Hilly</option>
+                        <option value="Mixed">Mixed</option>
+                    </select>
+                </label>
+                <label>Traffic condition
+                    <select name="traffic_condition" required>
+                        <option value="Low">Low</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="High">High</option>
+                    </select>
+                </label>
+                <label>Driving style
+                    <select name="driving_style" required>
+                        <option value="Eco">Eco</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Aggressive">Aggressive</option>
+                    </select>
+                </label>
+                <label>City road type
+                    <input type="text" name="city_road_type" placeholder="Enter road type" required>
+                </label>
+            </div>
+
+            <div class="form-footer">
+                <p>18 INPUT FEATURES <span>·</span> 1 RANGE ESTIMATE</p>
+                <button type="submit" id="predictBtn">PREDICT RANGE <span>↗</span></button>
+            </div>
+        </form>
+
+        <aside class="result-panel">
+            <div class="result-top">
+                <span class="section-number">03</span>
+                <span class="result-label">PREDICTION OUTPUT</span>
+            </div>
+            <div class="result-content" id="resultContent">
+                <div class="range-symbol">↗</div>
+                <div class="placeholder-title">Your journey starts here.</div>
+                <p>Configure the vehicle and driving conditions, then run the prediction.</p>
+            </div>
+            <div class="result-bottom">
+                <div><span>MODEL</span><strong>Voting Ensemble</strong></div>
+                <div><span>ALGORITHM</span><strong>RF + ET + GB</strong></div>
+                <div><span>OUTPUT</span><strong>Range in kilometres</strong></div>
+            </div>
+        </aside>
+    </section>
+
+    <footer>
+        <span>EVRANGE AI</span>
+        <span>ACADEMIC MACHINE LEARNING PROJECT · 2026</span>
+    </footer>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

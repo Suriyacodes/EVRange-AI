@@ -1,0 +1,29 @@
+{
+    "best_model": "Voting Ensemble",
+    "features": [
+        "battery_capacity_kWh",
+        "motor_power_kW",
+        "vehicle_weight_kg",
+        "drag_coefficient_Cd",
+        "frontal_area_m2",
+        "rolling_resistance_Cr",
+        "motor_efficiency_pct",
+        "ARAI_certified_range_km",
+        "avg_driving_speed_kmh",
+        "ambient_temperature_C",
+        "passengers",
+        "battery_age_years",
+        "tyre_pressure_deviation_psi",
+        "ac_usage",
+        "terrain_type",
+        "traffic_condition",
+        "driving_style",
+        "city_road_type"
+    ],
+    "MAE": 35.37254051387368,
+    "RMSE": 47.2999182903874,
+    "R2": 0.8762900003186709,
+    "training_records": 5726,
+    "testing_records": 1565,
+    "split_method": "GroupShuffleSplit by vehicle variant"
+}
